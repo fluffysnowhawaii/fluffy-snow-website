@@ -1,5 +1,5 @@
 /* Fluffy Snow site script
-   Forms are sent by FormSubmit (formsubmit.co) to the email in each form's data-endpoint. */
+   Forms post to FormSubmit (formsubmit.co), which emails them and then opens thanks.html. */
 {
   // mobile menu
   const btn = document.querySelector('.menu-btn');
@@ -48,47 +48,37 @@
   pick();
   window.addEventListener('hashchange', pick);
 
-  // forms
+  // forms: normal POST to FormSubmit, which emails us and then opens thanks.html
   document.querySelectorAll('form[data-form]').forEach(form => {
     const msg = form.querySelector('.form-msg');
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const show = (cls, text) => { msg.className = 'form-msg show ' + cls; msg.textContent = text; };
-      const url = form.dataset.endpoint;
-      const mail = 'email us at 227kaichi@gmail.com';
+    form.addEventListener('submit', e => {
+      if (!form.reportValidity()) { e.preventDefault(); return; }
       if (inPreview) {
-        show('info', 'Messages send from the published website. This preview can’t send, so please ' + mail + '.');
+        e.preventDefault();
+        msg.className = 'form-msg show info';
+        msg.textContent = 'Messages send from the published website. This preview can’t send, so please email us at 227kaichi@gmail.com.';
         return;
       }
+      const next = form.querySelector('[name=_next]');
+      if (next) next.value = new URL(next.dataset.next, location.href).href;
       const btn = form.querySelector('button[type=submit]');
-      btn.disabled = true;
-      const label = btn.textContent;
       btn.textContent = 'Sending…';
-      try {
-        const r = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form)))
-        });
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok || String(data.success) === 'false') throw new Error(data.message || r.status);
-        form.reset();
-        show('ok', 'Thanks! Your message was sent. We usually reply within 2 business days.');
-      } catch (err) {
-        const why = String(err && err.message || '');
-        if (/activat/i.test(why)) {
-          show('info', 'This form is waiting to be activated, so your message was not delivered yet. Please ' + mail + ' for now.');
-        } else {
-          show('info', 'Your message could not be sent' + (why && isNaN(why) ? ' (' + why + ')' : '') + '. Please try again, or ' + mail + '.');
-        }
-        console.warn('Form error:', why);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = label;
-      }
+      btn.disabled = true;
     });
   });
+  // re-enable the button if the visitor comes back with the browser's Back button
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('form[data-form] button[type=submit]').forEach(b => {
+      b.disabled = false;
+      b.textContent = b.closest('form').querySelector('[name=position]') ? 'Send application' : 'Send message';
+    });
+  });
+
+  // thanks page: application or message wording
+  if (location.hash === '#application') {
+    document.querySelectorAll('[data-title-message],[data-text-message]').forEach(el => el.hidden = true);
+    document.querySelectorAll('[data-title-application],[data-text-application]').forEach(el => el.hidden = false);
+  }
 
   // monthly schedule PDF: shows schedule/this-month.pdf if it exists
   const pdfBox = document.querySelector('.pdf[data-pdf]');
