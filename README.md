@@ -1,19 +1,13 @@
-# Fluffy Snow — Official Website (Draft)
+# Fluffy Snow – Official Website
 
-Responsive static website for Fluffy Snow Hawaii.
+Japanese kakigori shave ice in Hawaii. Born in Japan, Made in Aloha.
 
-## Preview
-Open `index.html` in a browser. For best results use VS Code Live Server or `python -m http.server 8000`.
+## Pages
+Home (`index.html`), Menu, Find Us, Catering & Events, About, Media, Careers, Contact.
 
-## Publish
-Upload the **contents** of this folder to the GitHub repository. Deploy to a static hosting provider (e.g. Cloudflare Pages). Connect your custom domain after confirming the preview.
+## 毎月のスケジュール更新
+`schedule/this-month.pdf` を同じ名前で上書きアップロードすると、Find Usページの「This month」に表示されます。
 
-## Before publishing
-- Confirm the four placeholder product names and descriptions.
-- Confirm the actual pop-up schedule; no fixed dates are claimed on this draft.
-- Confirm catering contact email and any legal/privacy requirements.
-- Replace or refine any product cutouts as desired; original photo files are preserved separately in the chat.
-- Confirm that all provided images are cleared for commercial website use.
-
-## Files
-`index.html`, `style.css`, `script.js`, `assets/`.
+## フォーム
+Contact と Careers のフォームは FormSubmit (formsubmit.co) で 227kaichi@gmail.com に届きます。
+最初の送信時に届く確認メールで「Activate」を押してください。
