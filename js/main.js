@@ -76,7 +76,13 @@
         form.reset();
         show('ok', 'Thanks! Your message was sent. We usually reply within 2 business days.');
       } catch (err) {
-        show('info', 'Your message could not be sent. Please try again, or ' + mail + '.');
+        const why = String(err && err.message || '');
+        if (/activat/i.test(why)) {
+          show('info', 'This form is waiting to be activated, so your message was not delivered yet. Please ' + mail + ' for now.');
+        } else {
+          show('info', 'Your message could not be sent' + (why && isNaN(why) ? ' (' + why + ')' : '') + '. Please try again, or ' + mail + '.');
+        }
+        console.warn('Form error:', why);
       } finally {
         btn.disabled = false;
         btn.textContent = label;
