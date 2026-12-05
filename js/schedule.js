@@ -1,5 +1,5 @@
 /* Fluffy Snow – upcoming schedule on Find Us
-   Reads the public schedule sheet live (it mirrors only columns A–E of the private shift sheet via IMPORTRANGE) and shows the events from today to 1 month ahead (Hawaii time).
+   Reads the public schedule sheet 「Fluffy Snow 出店スケジュール（サイト公開用）」 live and shows the events from today to 1 month ahead (Hawaii time).
    Only columns A–E are read: 日付, 曜日, イベント名, 住所, イベント時間.
    Rows with no event name, or whose name contains 申込 / 申し込 / Maybe / 未定, are not shown. */
 {
@@ -72,7 +72,8 @@
       if (/^https?:\/\//.test(a)) return '<a href="' + esc(a) + '" target="_blank" rel="noopener">View map</a>';
       const dms = /^\d+°[^NS]*[NS]\s*\d+°[^EW]*[EW]?/.exec(a);
       const ll = /^-?\d+\.\d+\s*,\s*-?\d+\.\d+/.exec(a);
-      const q = dms ? dms[0] : ll ? ll[0] : a;
+      // plain names like "Beach Walk" get ", Oahu, HI" so Google Maps lands on the right island
+      const q = dms ? dms[0] : ll ? ll[0] : /\b(HI|Hawaii|Oahu)\b/i.test(a) ? a : a + ', Oahu, HI';
       const label = dms || ll ? 'View map' : esc(a);
       return '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + label + '</a>';
     };
