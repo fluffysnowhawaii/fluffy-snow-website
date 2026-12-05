@@ -278,3 +278,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .card.event img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card.event h3{margin:18px 22px 6px}
 .card.event p{margin:0 22px 22px}
+
+/* about: our story */
+.story p{font-size:17px;line-height:1.75}
+.story .story-lead{font-size:20px;line-height:1.6;font-weight:600;color:var(--ink)}
+.facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{color:var(--blue);font-weight:700}
+@media(max-width:560px){.facts li{grid-template-columns:1fr;gap:2px}}
+.feature:has(.story){align-items:start}
