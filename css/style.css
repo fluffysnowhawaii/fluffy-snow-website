@@ -68,6 +68,7 @@ p{margin:0 0 1em;max-width:66ch}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(44px,6vw,80px) clamp(80px,9vw,120px)}
 .tagline{font:clamp(26px,3vw,34px)/1.1 var(--script);color:var(--sun);margin:0 0 10px}
 .hero h1{color:#fff}
+.hero-title{font-size:clamp(52px,7.6vw,104px);line-height:1;margin-bottom:.15em}
 .hero p{font-size:18px;color:#e4eefb}
 .hero .btn.line{color:#fff}
 .cups{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
