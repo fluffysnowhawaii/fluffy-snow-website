@@ -62,7 +62,7 @@
       if (inPreview) {
         e.preventDefault();
         msg.className = 'form-msg show info';
-        msg.textContent = 'Messages send from the published website. This preview can’t send, so please use the published website.';
+        msg.textContent = 'Messages send from the published website. This preview can’t send, so please email us at fluffysnowhawaii@gmail.com.';
         return;
       }
       const next = form.querySelector('[name=_next]');

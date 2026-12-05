@@ -9,5 +9,5 @@ Home (`index.html`), Menu, Find Us, Catering & Events, About, Media, Careers, Co
 `schedule/this-month.pdf` を同じ名前で上書きアップロードすると、Find Usページの「This month」に表示されます。
 
 ## フォーム
-Contact と Careers のフォームは FormSubmit (formsubmit.co) で 227kaichi@gmail.com に届きます。
+Contact と Careers のフォームは FormSubmit (formsubmit.co) で fluffysnowhawaii@gmail.com に届きます。
 最初の送信時に届く確認メールで「Activate」を押してください。
