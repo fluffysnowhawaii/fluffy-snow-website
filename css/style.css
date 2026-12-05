@@ -272,3 +272,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
   .upcoming td{padding:0;border:0}
   .u-name,.u-addr,.u-time{grid-column:1/-1}
 }
+
+/* catering: photo on each "Events we serve" card */
+.events .card.event{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card.event img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card.event h3{margin:18px 22px 6px}
+.card.event p{margin:0 22px 22px}
