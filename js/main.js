@@ -80,29 +80,6 @@
     document.querySelectorAll('[data-title-application],[data-text-application]').forEach(el => el.hidden = false);
   }
 
-  // monthly schedule PDF: shows schedule/this-month.pdf if it exists
-  const pdfBox = document.querySelector('.pdf[data-pdf]');
-  if (pdfBox) {
-    const url = pdfBox.dataset.pdf;
-    const link = document.querySelector('[data-pdf-link]');
-    if (link) link.hidden = true;
-    fetch(url, { method: 'HEAD', cache: 'no-store' }).then(r => {
-      const type = r.headers.get('content-type') || '';
-      if (!r.ok || !type.includes('pdf')) return;
-      if (link) link.hidden = false;
-      const v = '?v=' + new Date().toISOString().slice(0, 7); // refresh once a month
-      if (window.matchMedia('(min-width: 701px)').matches) {
-        const f = document.createElement('iframe');
-        f.src = url + v + '#view=FitH';
-        f.title = 'This month’s schedule';
-        pdfBox.replaceChildren(f);
-      } else {
-        pdfBox.innerHTML = '<a class="pdf-tap" target="_blank" rel="noopener"><b>This month’s schedule</b><span>Tap to open the PDF</span></a>';
-        pdfBox.querySelector('a').href = url + v;
-      }
-    }).catch(() => {});
-  }
-
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 }

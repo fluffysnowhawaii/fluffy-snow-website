@@ -252,3 +252,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .thanks-mark{width:150px;height:150px;border-radius:50%;border:6px solid #fff;box-shadow:0 18px 40px rgba(5,30,70,.35);margin-bottom:18px}
 @media(prefers-reduced-motion:no-preference){.thanks-mark{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
 .thanks .wrap{gap:0}.thanks h1{margin-top:4px}
+
+/* find us: upcoming schedule from the Google Sheet */
+.upcoming-box{padding:6px clamp(14px,2.5vw,28px)}
+.upcoming{width:100%;border-collapse:collapse}
+.upcoming th{text-align:left;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:16px 10px 10px;border-bottom:2px solid var(--line)}
+.upcoming td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.upcoming tr:last-child td{border-bottom:0}
+.u-date{font-weight:700;color:var(--blue);white-space:nowrap}
+.u-day{color:var(--muted);white-space:nowrap}
+.u-name{font-weight:700}
+.u-addr a{font-weight:600}
+.u-time{white-space:nowrap;font-weight:600}
+@media(max-width:700px){
+  .upcoming thead{display:none}
+  .upcoming,.upcoming tbody,.upcoming tr,.upcoming td{display:block}
+  .upcoming tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .upcoming tr:last-child{border-bottom:0}
+  .upcoming td{padding:0;border:0}
+  .u-name,.u-addr,.u-time{grid-column:1/-1}
+}
