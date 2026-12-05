@@ -48,6 +48,12 @@
   pick();
   window.addEventListener('hashchange', pick);
 
+  // careers: "Apply for ..." picks the position in the form
+  document.querySelectorAll('[data-role]').forEach(a => a.addEventListener('click', () => {
+    const sel = document.getElementById('position');
+    if (sel) sel.value = a.dataset.role;
+  }));
+
   // forms: normal POST to FormSubmit, which emails us and then opens thanks.html
   document.querySelectorAll('form[data-form]').forEach(form => {
     const msg = form.querySelector('.form-msg');
