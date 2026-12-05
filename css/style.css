@@ -3,7 +3,7 @@ VOICE   bright, sunny, a little playful: a Japanese shave-ice stand on an Oahu m
 IDEA    the kakigori mound: photos sit in snow-dome arches, bands end in a soft snowy edge
 PICTURE the real cups, big, in mound-shaped frames on a deep ocean-ice blue
 COLOUR  ocean-ice blue #1d5fae, hot pink #e0336e (banner lettering), sun yellow #ffc63a, penguin navy #22304a, white
-TYPE    Inter everywhere, one family across every page (Apple-like, no script faces)
+TYPE    Inter everywhere, one family across every page (no script faces)
 LAYOUT  sticky white header, full-bleed blue hero, white content bands up to 1200px, blue footer
 */
 :root{
@@ -252,55 +252,3 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .thanks-mark{width:150px;height:150px;border-radius:50%;border:6px solid #fff;box-shadow:0 18px 40px rgba(5,30,70,.35);margin-bottom:18px}
 @media(prefers-reduced-motion:no-preference){.thanks-mark{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
 .thanks .wrap{gap:0}.thanks h1{margin-top:4px}
-
-/* ===== Home: Apple-style, the kakigori is the face ===== */
-.home{--h-bg:#efece6;--h-grey:#f5f5f7;--h-ink:#1d1d1f;--h-sub:#6e6e73;--h-link:#1d5fae;color:var(--h-ink)}
-.home h1,.home h2,.home h3{color:var(--h-ink)}
-.home .eyebrow{font-weight:600;font-size:clamp(19px,2vw,24px);letter-spacing:-.01em;color:var(--pink);margin:0 auto 6px}
-.h-hero{background:var(--h-bg);text-align:center;padding:clamp(48px,7vw,84px) 20px 0;overflow:hidden}
-.h-hero h1{font-size:clamp(48px,8vw,96px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:0 auto 22px}
-.h-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--h-link);color:#fff;font:500 17px/1 var(--text);text-decoration:none;border:1px solid var(--h-link);transition:background .2s}
-.pill:hover{background:#174f92}
-.pill.ghost{background:transparent;color:var(--h-link)}.pill.ghost:hover{background:var(--h-link);color:#fff}
-.h-hero-img{width:min(100%,640px);height:auto;margin:clamp(20px,3vw,36px) auto 0;
-  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 62%,transparent 100%)}
-.h-panel{background:var(--h-bg);border-top:12px solid #fff;text-align:center;padding:clamp(56px,8vw,100px) 20px 0;overflow:hidden}
-.h-panel h2,.h-find h2,.h-event h2{font-size:clamp(34px,5.4vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.06;max-width:16ch;margin:0 auto 14px}
-.h-panel-img{width:min(100%,520px);height:auto;margin:clamp(12px,2vw,24px) auto 0;
-  -webkit-mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 58%,transparent 100%)}
-.h-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
-.more{color:var(--h-link);font-size:19px;text-decoration:none}
-.more::after{content:" \203A";font-size:1.15em}
-.more:hover{text-decoration:underline}
-.h-section{padding:clamp(64px,9vw,120px) max(5vw,20px);background:#fff;border-top:12px solid #fff}
-.h-grey{background:var(--h-grey)}
-.h-head{max-width:1200px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
-.h-head h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;margin:0}
-.h-head p{margin:0;font-size:19px;color:var(--h-sub)}
-.h-head .h-links{justify-content:flex-end}
-.h-tiles{max-width:1200px;margin:0 auto;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.h-tile{display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;text-decoration:none;color:var(--h-ink);transition:transform .3s,box-shadow .3s}
-.h-tile:hover{transform:scale(1.015);box-shadow:0 20px 40px rgba(0,0,0,.08)}
-.h-tile img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.h-tile div{padding:22px 26px 28px}
-.h-tile .rank{font-size:14px;font-weight:600;color:var(--pink)}
-.h-tile h3{font-size:28px;font-weight:700;margin:4px 0 4px}
-.h-tile p{margin:0;color:var(--h-sub);font-size:17px}
-.h-why{max-width:1200px;margin:0 auto;display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:repeat(3,minmax(0,1fr))}
-.h-why h3{font-size:clamp(22px,2.2vw,28px);font-weight:700;margin:0 0 10px}
-.h-why p{margin:0;font-size:17px;color:var(--h-sub);line-height:1.5}
-.h-lineup{max-width:1200px;margin:0 auto;padding:0;list-style:none;display:grid;gap:28px 18px;grid-template-columns:repeat(9,minmax(0,1fr))}
-@media(max-width:1000px){.h-lineup{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.h-lineup li{text-align:center}
-.h-lineup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:10px}
-.h-lineup span{font-weight:600;font-size:15px}
-.h-find,.h-event{text-align:center}
-.h-sub{font-size:clamp(19px,2vw,24px);color:var(--h-sub);margin:0 auto 22px;max-width:40ch}
-@media(max-width:760px){
-  .h-tiles{grid-template-columns:1fr;max-width:460px}
-  .h-why{grid-template-columns:1fr;max-width:460px}
-  .h-head{justify-content:center;text-align:center;flex-direction:column;align-items:center}
-  .h-lineup{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .h-hero-img{width:min(112%,520px);max-width:none;margin-inline:-6%}
-}
