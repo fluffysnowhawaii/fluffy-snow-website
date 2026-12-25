@@ -296,3 +296,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .role ul{margin:0;padding-left:1.2em}
 .role li{margin:3px 0}
 .role-cta{margin-top:22px}
+
+/* language switch (EN / 日本語), top right of the header */
+.top .wrap>.brand{order:0}.top .wrap>.nav{order:1}.top .wrap>.lang{order:2}.top .wrap>.menu-btn{order:3}
+.lang{display:flex;flex:none;gap:2px;padding:3px;margin-left:10px;background:var(--ice);border-radius:999px}
+.lang button{min-height:38px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 14px/1 var(--text);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--pink);box-shadow:0 1px 4px rgba(18,63,122,.18)}
+@media(max-width:1080px){.lang{margin-left:auto}.top .wrap>.menu-btn{margin-left:8px}}
+@media(max-width:400px){.brand{font-size:18px}.brand img{width:38px;height:38px}.lang button{padding:0 9px;min-width:40px}}
+html[lang=ja] body{line-break:strict;word-break:normal;overflow-wrap:anywhere}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{letter-spacing:0;line-height:1.25}
+/* header fits the language switch: a little wider, menu items never squeeze, phone menu at 1240px */
+.top .wrap{max-width:1360px;padding-inline:max(2.5vw,18px);gap:14px}
+.nav{gap:2px}.nav a{flex:none;padding:10px 9px}
+.menu-btn{white-space:nowrap;flex:none}
+@media(max-width:1240px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px max(5vw,18px) 20px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(18,63,122,.12)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 12px;font-size:17px}
+  .nav .btn{margin:8px 0 0}
+  .lang{margin-left:auto}.top .wrap>.menu-btn{margin-left:0}
+}
+@media(max-width:430px){.top .wrap{gap:8px}.brand{font-size:18px;gap:8px}.brand img{width:36px;height:36px}.lang button{padding:0 8px;min-width:38px;font-size:13px}.menu-btn{padding:0 10px;font-size:14px}}
+.foot a{overflow-wrap:anywhere}
