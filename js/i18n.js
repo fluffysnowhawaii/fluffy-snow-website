@@ -322,6 +322,7 @@
   const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   const ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
   const KEY = 'fs-lang';
+  const save = () => { try { localStorage.setItem(KEY, lang); } catch (err) {} };
 
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const ja = en => {
@@ -417,16 +418,16 @@
     bar.insertBefore(box, menuBtn);
     box.addEventListener('click', e => {
       const b = e.target.closest('button[data-lang]');
-      if (!b || b.dataset.lang === lang) return;
-      if (lang === 'ja') { lang = 'en'; apply(); } else { lang = 'ja'; apply(); }
-      try { localStorage.setItem(KEY, lang); } catch (err) {}
+      if (!b) return;
+      if (b.dataset.lang !== lang) { lang = b.dataset.lang; apply(); }
+      save();
     });
   }
 
   // starting language
   let start = null;
   const q = /[?&]lang=(ja|en)\b/.exec(location.search);
-  if (q) start = q[1];
+  if (q) { start = q[1]; try { localStorage.setItem(KEY, start); } catch (err) {} } // a ?lang= link is remembered too
   if (!start) { try { start = localStorage.getItem(KEY); } catch (err) {} }
   if (start !== 'ja' && start !== 'en') start = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
   lang = start;
